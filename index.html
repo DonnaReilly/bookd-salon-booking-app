@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookd — Atelier Hair &amp; Grooming Appointments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <span class="monogram" aria-hidden="true">B</span>
+        <div>
+          <span class="brand-name">Bookd</span>
+          <span class="brand-sub">Sloane &amp; Mercer Salon · London &amp; Austin</span>
+        </div>
+      </div>
+      <nav class="top-tabs" aria-label="Booking sections">
+        <button class="top-tab active" data-mode="book">Book Appointment</button>
+        <button class="top-tab" data-mode="mine">My Bookings <span class="pill-count" id="my-count">0</span></button>
+      </nav>
+    </header>
+
+    <main id="mode-book" class="book-layout active">
+      <section class="flow-col">
+        <ol class="stepper" id="stepper" aria-label="Booking steps">
+          <li class="step active" data-step="1"><span>1</span>Services</li>
+          <li class="step" data-step="2"><span>2</span>Stylist</li>
+          <li class="step" data-step="3"><span>3</span>Date &amp; Time</li>
+          <li class="step" data-step="4"><span>4</span>Confirm</li>
+        </ol>
+
+        <!-- STEP 1 -->
+        <div class="step-pane active" id="pane-1">
+          <h1>Choose your services</h1>
+          <p class="lead">Select one or more treatments to build your visit.</p>
+          <div class="cat-tabs" id="svc-cats">
+            <button class="cat-tab active" data-cat="All">All</button>
+            <button class="cat-tab" data-cat="Haircuts">Haircuts</button>
+            <button class="cat-tab" data-cat="Colour">Colour</button>
+            <button class="cat-tab" data-cat="Grooming">Beard &amp; Grooming</button>
+            <button class="cat-tab" data-cat="Treatments">Treatments</button>
+          </div>
+          <div class="svc-list" id="svc-list"></div>
+          <div class="step-actions">
+            <button class="btn btn-gold" id="next-1">Continue to Stylist &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-pane" id="pane-2">
+          <h1>Select your stylist</h1>
+          <p class="lead">Every team member is trained in precision cutting and colour care.</p>
+          <div class="stylist-grid" id="stylist-grid"></div>
+          <div class="step-actions">
+            <button class="btn btn-outline" data-back="1">&larr; Back</button>
+            <button class="btn btn-gold" id="next-2">Continue to Time &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-pane" id="pane-3">
+          <h1>Pick a date &amp; time</h1>
+          <p class="lead">All times shown in local salon time.</p>
+          <div class="date-strip" id="date-strip"></div>
+          <h2 class="slot-heading">Available Times</h2>
+          <div class="slot-grid" id="slot-grid"></div>
+          <div class="step-actions">
+            <button class="btn btn-outline" data-back="2">&larr; Back</button>
+            <button class="btn btn-gold" id="next-3">Review &amp; Details &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-pane" id="pane-4">
+          <h1>Your details</h1>
+          <p class="lead">No deposit required today. Free cancellation up to 24 hours before your visit.</p>
+          <form id="confirm-form" class="details-form">
+            <div class="two-col">
+              <label>Full Name<input type="text" id="c-name" required placeholder="Claire Bennett" /></label>
+              <label>Email Address<input type="email" id="c-email" required placeholder="claire@example.com" /></label>
+            </div>
+            <label>Notes for your stylist (optional)<input type="text" id="c-notes" placeholder="Prefer a subtle trim with curtain fringe" /></label>
+            <div class="step-actions">
+              <button type="button" class="btn btn-outline" data-back="3">&larr; Back</button>
+              <button type="submit" class="btn btn-gold">Confirm Appointment</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- CONFIRMED -->
+        <div class="step-pane" id="pane-done">
+          <div class="ticket" id="confirm-ticket"></div>
+        </div>
+      </section>
+
+      <aside class="summary-rail" aria-label="Booking summary">
+        <div class="summary-card">
+          <h2>Appointment Summary</h2>
+          <div id="summary-body"></div>
+        </div>
+      </aside>
+    </main>
+
+    <main id="mode-mine" class="mine-wrap">
+      <h1>My Upcoming Bookings</h1>
+      <div id="bookings-list" class="bookings-list"></div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Bookd Salon Booking Demo · Bookings saved locally</span>
+      <a href="https://donnareilly.site" target="_blank" rel="noopener">Designed &amp; built by Donna Reilly · donnareilly.site</a>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
